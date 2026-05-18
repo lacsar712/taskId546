@@ -133,6 +133,16 @@ const api = {
     check: foodId => service.get(`/favorites/${foodId}/check`),
     getList: params => service.get('/favorites', { params }),
     getCount: () => service.get('/favorites/count')
+  },
+
+  // 浏览历史相关
+  browseHistory: {
+    add: foodId => service.post(`/browse-history/${foodId}`),
+    getList: params => service.get('/browse-history', { params }),
+    delete: foodId => service.delete(`/browse-history/${foodId}`),
+    clear: () => service.delete('/browse-history/clear'),
+    merge: foodIds => service.post('/browse-history/merge', foodIds),
+    getCount: () => service.get('/browse-history/count')
   }
 }
 

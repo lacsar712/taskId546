@@ -223,12 +223,54 @@ export default {
         this.food = res.data
         this.isFavorite = res.data.isFavorite || false
         this.loadReviews()
+        this.recordBrowseHistory()
       } catch (error) {
         console.error('加载美食详情失败:', error)
         this.food = null
       } finally {
         this.loading = false
       }
+    },
+
+    async recordBrowseHistory() {
+      const foodId = this.foodId
+      if (this.isLoggedIn) {
+        try {
+          const hasMerged = localStorage.getItem('food_browse_merged')
+          if (!hasMerged) {
+            const localHistory = this.getLocalBrowseHistory()
+            if (localHistory.length > 0) {
+              const foodIds = localHistory.map(item => item.foodId)
+              await this.$api.browseHistory.merge(foodIds)
+              localStorage.removeItem('food_browse_history')
+            }
+            localStorage.setItem('food_browse_merged', 'true')
+          }
+          await this.$api.browseHistory.add(foodId)
+        } catch (error) {
+          console.error('记录浏览历史失败:', error)
+        }
+      } else {
+        this.addLocalBrowseHistory(foodId)
+      }
+    },
+
+    getLocalBrowseHistory() {
+      const historyStr = localStorage.getItem('food_browse_history')
+      return historyStr ? JSON.parse(historyStr) : []
+    },
+
+    addLocalBrowseHistory(foodId) {
+      let history = this.getLocalBrowseHistory()
+      history = history.filter(item => item.foodId !== foodId)
+      history.unshift({
+        foodId: foodId,
+        browseTime: new Date().toISOString()
+      })
+      if (history.length > 20) {
+        history = history.slice(0, 20)
+      }
+      localStorage.setItem('food_browse_history', JSON.stringify(history))
     },
     
     async loadReviews() {
