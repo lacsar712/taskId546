@@ -13,6 +13,7 @@
           <router-link to="/foods" class="nav-item">美食列表</router-link>
           <template v-if="isLoggedIn">
             <router-link to="/favorites" class="nav-item">我的收藏</router-link>
+            <router-link to="/browse-history" class="nav-item">最近浏览</router-link>
             <router-link to="/manage/foods" class="nav-item">美食管理</router-link>
             <router-link v-if="isAdmin" to="/manage/categories" class="nav-item">分类管理</router-link>
           </template>
@@ -32,6 +33,9 @@
                 </el-dropdown-item>
                 <el-dropdown-item command="favorites">
                   <i class="el-icon-star-off"></i> 我的收藏
+                </el-dropdown-item>
+                <el-dropdown-item command="browseHistory">
+                  <i class="el-icon-time"></i> 最近浏览
                 </el-dropdown-item>
                 <el-dropdown-item divided command="logout">
                   <i class="el-icon-switch-button"></i> 退出登录
@@ -74,6 +78,9 @@
           <template v-if="isLoggedIn">
             <router-link to="/favorites" class="mobile-menu-item" @click.native="mobileMenuVisible = false">
               <i class="el-icon-star-on"></i> 我的收藏
+            </router-link>
+            <router-link to="/browse-history" class="mobile-menu-item" @click.native="mobileMenuVisible = false">
+              <i class="el-icon-time"></i> 最近浏览
             </router-link>
             <router-link to="/manage/foods" class="mobile-menu-item" @click.native="mobileMenuVisible = false">
               <i class="el-icon-edit"></i> 美食管理
@@ -132,6 +139,9 @@ export default {
           break
         case 'favorites':
           this.$router.push('/favorites')
+          break
+        case 'browseHistory':
+          this.$router.push('/browse-history')
           break
         case 'logout':
           this.handleLogout()
