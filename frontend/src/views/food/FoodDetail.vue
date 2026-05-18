@@ -179,6 +179,7 @@
 
 <script>
 import { mapGetters } from 'vuex'
+import { addLocalBrowseHistory, consumeLocalBrowseHistory } from '@/utils/browseHistory'
 
 export default {
   name: 'FoodDetail',
@@ -223,11 +224,33 @@ export default {
         this.food = res.data
         this.isFavorite = res.data.isFavorite || false
         this.loadReviews()
+        this.recordBrowse()
       } catch (error) {
         console.error('加载美食详情失败:', error)
         this.food = null
       } finally {
         this.loading = false
+      }
+    },
+
+    async recordBrowse() {
+      const foodId = Number(this.foodId)
+      if (this.isLoggedIn) {
+        const localHistory = consumeLocalBrowseHistory()
+        if (localHistory.length > 0) {
+          try {
+            await this.$api.browseHistory.merge(localHistory)
+          } catch (e) {
+            console.error('合并本地浏览记录失败:', e)
+          }
+        }
+        try {
+          await this.$api.browseHistory.record(foodId)
+        } catch (e) {
+          console.error('记录浏览历史失败:', e)
+        }
+      } else {
+        addLocalBrowseHistory(foodId)
       }
     },
     

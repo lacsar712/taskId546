@@ -133,6 +133,14 @@ const api = {
     check: foodId => service.get(`/favorites/${foodId}/check`),
     getList: params => service.get('/favorites', { params }),
     getCount: () => service.get('/favorites/count')
+  },
+
+  browseHistory: {
+    record: foodId => service.post(`/browse-history/${foodId}`),
+    merge: foodIds => service.post('/browse-history/merge', foodIds),
+    getList: params => service.get('/browse-history', { params }),
+    deleteByFoodId: foodId => service.delete(`/browse-history/${foodId}`),
+    clearAll: () => service.delete('/browse-history')
   }
 }
 
