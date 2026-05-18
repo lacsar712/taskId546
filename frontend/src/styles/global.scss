@@ -1,0 +1,215 @@
+// 全局样式
+
+// 主题色
+$primary-color: #ff6b6b;
+$primary-light: #ff8787;
+$primary-dark: #e85555;
+$success-color: #52c41a;
+$warning-color: #faad14;
+$danger-color: #ff4d4f;
+$info-color: #1890ff;
+
+// 文字颜色
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-placeholder: #c0c4cc;
+
+// 背景色
+$bg-primary: #ffffff;
+$bg-secondary: #f5f7fa;
+$bg-tertiary: #fafafa;
+
+// 边框
+$border-color: #e4e7ed;
+$border-radius: 8px;
+$border-radius-small: 4px;
+$border-radius-large: 16px;
+
+// 阴影
+$shadow-light: 0 2px 12px rgba(0, 0, 0, 0.08);
+$shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.12);
+$shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.16);
+
+// 过渡
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c0c4cc;
+  border-radius: 3px;
+  
+  &:hover {
+    background-color: #909399;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+// 通用类
+.text-primary {
+  color: $primary-color !important;
+}
+
+.text-success {
+  color: $success-color !important;
+}
+
+.text-warning {
+  color: $warning-color !important;
+}
+
+.text-danger {
+  color: $danger-color !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+// 响应式断点
+$breakpoint-xs: 576px;
+$breakpoint-sm: 768px;
+$breakpoint-md: 992px;
+$breakpoint-lg: 1200px;
+$breakpoint-xl: 1600px;
+
+// Element UI 覆盖
+.el-button--primary {
+  background-color: $primary-color !important;
+  border-color: $primary-color !important;
+  
+  &:hover, &:focus {
+    background-color: $primary-light !important;
+    border-color: $primary-light !important;
+  }
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: $primary-color !important;
+}
+
+.el-rate__icon.is-active {
+  color: $primary-color !important;
+}
+
+.el-message-box__headerbtn:hover .el-message-box__close {
+  color: $primary-color !important;
+}
+
+// 卡片样式
+.food-card {
+  background: $bg-primary;
+  border-radius: $border-radius;
+  box-shadow: $shadow-light;
+  transition: all $transition-normal;
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-medium;
+  }
+}
+
+// 加载状态
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+// 空状态
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: $text-secondary;
+  
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+  
+  .empty-text {
+    font-size: 14px;
+  }
+}
+
+// 页面容器
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  
+  @media (max-width: $breakpoint-sm) {
+    padding: 12px;
+  }
+}
+
+// 分页容器
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 20px 0;
+}
+
+// 渐变背景
+.gradient-bg {
+  background: linear-gradient(135deg, $primary-color 0%, #ff9a8b 100%);
+}
+
+// 动画
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+// 骨架屏
+.skeleton {
+  background: linear-gradient(90deg, #f2f2f2 25%, #e6e6e6 50%, #f2f2f2 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
