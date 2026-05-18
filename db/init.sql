@@ -191,6 +191,23 @@ INSERT INTO food_review (food_id, user_id, rating, content, status) VALUES
 (14, 3, 4.5, '自己做的奶茶更健康，糖量可以自己控制，很棒', 1);
 
 -- ===========================================
+-- 美食浏览历史表
+-- ===========================================
+CREATE TABLE IF NOT EXISTS food_browse_history (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '浏览历史ID',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    food_id BIGINT NOT NULL COMMENT '美食ID',
+    browse_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '浏览时间',
+    deleted INT DEFAULT 0 COMMENT '删除标记',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    UNIQUE INDEX idx_user_food (user_id, food_id),
+    INDEX idx_user (user_id),
+    INDEX idx_food (food_id),
+    INDEX idx_browse_time (browse_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='美食浏览历史表';
+
+-- ===========================================
 -- 初始数据 - 收藏
 -- ===========================================
 INSERT INTO food_favorite (user_id, food_id) VALUES

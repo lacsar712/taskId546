@@ -68,6 +68,7 @@ export default new Vuex.Store({
     logout({ commit }) {
       commit('SET_TOKEN', '')
       commit('SET_USER', null)
+      localStorage.removeItem('food_browse_merged')
     },
     
     // 更新用户信息

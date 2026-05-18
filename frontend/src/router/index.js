@@ -34,6 +34,12 @@ const routes = [
         meta: { title: '我的收藏', requireAuth: true }
       },
       {
+        path: 'browse-history',
+        name: 'BrowseHistory',
+        component: () => import('@/views/user/BrowseHistory.vue'),
+        meta: { title: '最近浏览', requireAuth: true }
+      },
+      {
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/user/Profile.vue'),
