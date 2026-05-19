@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+import { mergeLocalHistoryToServer, clearLocalHistory } from '@/utils/browseHistory'
 
 Vue.use(Vuex)
 
@@ -62,12 +63,14 @@ export default new Vuex.Store({
     login({ commit }, { token, user }) {
       commit('SET_TOKEN', token)
       commit('SET_USER', user)
+      mergeLocalHistoryToServer()
     },
     
     // 登出
     logout({ commit }) {
       commit('SET_TOKEN', '')
       commit('SET_USER', null)
+      clearLocalHistory()
     },
     
     // 更新用户信息

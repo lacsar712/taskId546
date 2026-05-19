@@ -84,11 +84,36 @@
         <p class="empty-text">暂无推荐美食</p>
       </div>
     </section>
+
+    <!-- 最近浏览 -->
+    <section class="food-section page-container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="el-icon-view"></i> 最近浏览
+          <span class="section-subtitle">{{ isLoggedIn ? '（来自您的浏览记录）' : '（来自本地浏览）' }}</span>
+        </h2>
+        <router-link v-if="isLoggedIn" to="/profile" class="view-all">查看全部 <i class="el-icon-arrow-right"></i></router-link>
+      </div>
+      <div class="food-grid" v-loading="loadingRecent">
+        <food-card
+          v-for="food in recentFoods"
+          :key="food.id"
+          :food="food"
+          @click="goToDetail(food.id)"
+        />
+      </div>
+      <div v-if="!loadingRecent && recentFoods.length === 0" class="empty-container">
+        <i class="el-icon-view empty-icon"></i>
+        <p class="empty-text">暂无浏览记录，快去发现美食吧</p>
+      </div>
+    </section>
   </div>
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
 import FoodCard from '@/components/FoodCard.vue'
+import { getBrowseHistory } from '@/utils/browseHistory'
 
 export default {
   name: 'Home',
@@ -103,10 +128,16 @@ export default {
       categories: [],
       hotFoods: [],
       recommendFoods: [],
+      recentFoods: [],
       loadingCategories: false,
       loadingHot: false,
-      loadingRecommend: false
+      loadingRecommend: false,
+      loadingRecent: false
     }
+  },
+  
+  computed: {
+    ...mapGetters(['isLoggedIn'])
   },
   
   created() {
@@ -118,6 +149,7 @@ export default {
       this.loadCategories()
       this.loadHotFoods()
       this.loadRecommendFoods()
+      this.loadRecentBrowse()
     },
     
     async loadCategories() {
@@ -154,6 +186,40 @@ export default {
         console.error('加载推荐美食失败:', error)
       } finally {
         this.loadingRecommend = false
+      }
+    },
+    
+    async loadRecentBrowse() {
+      if (this.isLoggedIn) {
+        this.loadingRecent = true
+        try {
+          const res = await getBrowseHistory(1, 8)
+          if (res && res.data) {
+            this.recentFoods = res.data.records || []
+          } else {
+            this.recentFoods = []
+          }
+        } catch (error) {
+          console.error('加载最近浏览失败:', error)
+          this.recentFoods = []
+        } finally {
+          this.loadingRecent = false
+        }
+      } else {
+        this.recentFoods = this.getLocalRecentFoods()
+      }
+    },
+
+    getLocalRecentFoods() {
+      try {
+        const raw = localStorage.getItem('food_browse_history')
+        if (!raw) return []
+        const list = JSON.parse(raw)
+        if (!Array.isArray(list)) return []
+        const ids = list.map(i => i.foodId).filter(Boolean).slice(0, 8)
+        return ids.map(id => ({ id, name: '美食详情', __local: true }))
+      } catch (e) {
+        return []
       }
     },
     
@@ -269,6 +335,12 @@ export default {
   
   i {
     color: #ff6b6b;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: #909399;
   }
   
   @media (max-width: 768px) {

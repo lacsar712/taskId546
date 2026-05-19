@@ -179,6 +179,7 @@
 
 <script>
 import { mapGetters } from 'vuex'
+import { recordBrowseHistory } from '@/utils/browseHistory'
 
 export default {
   name: 'FoodDetail',
@@ -223,6 +224,7 @@ export default {
         this.food = res.data
         this.isFavorite = res.data.isFavorite || false
         this.loadReviews()
+        recordBrowseHistory(this.foodId)
       } catch (error) {
         console.error('加载美食详情失败:', error)
         this.food = null
