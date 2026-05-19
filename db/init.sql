@@ -111,6 +111,22 @@ CREATE TABLE IF NOT EXISTS food_favorite (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='美食收藏表';
 
 -- ===========================================
+-- 美食浏览历史表
+-- ===========================================
+CREATE TABLE IF NOT EXISTS food_browse_history (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '浏览记录ID',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    food_id BIGINT NOT NULL COMMENT '美食ID',
+    deleted INT DEFAULT 0 COMMENT '删除标记(0:未删除 1:已删除)',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    UNIQUE INDEX idx_user_food (user_id, food_id),
+    INDEX idx_user (user_id),
+    INDEX idx_food (food_id),
+    INDEX idx_user_time (user_id, update_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='美食浏览历史表';
+
+-- ===========================================
 -- 初始数据 - 用户
 -- 密码: 123456 (BCrypt加密)
 -- ===========================================
